@@ -1,541 +1,1162 @@
-import React, { useState } from 'react';
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell, PieChart, Pie, Legend } from 'recharts';
-import { AlertTriangle, BookOpen, Users, Calendar, Target, Lightbulb, GraduationCap, TrendingUp, ChevronRight, CheckCircle, Clock, Euro, Brain, School, Globe } from 'lucide-react';
-
-const studyData = [
-  { name: 'Goldman Sachs', stat: '300 Mio.', label: 'Arbeitsplätze von KI betroffen', year: '2023', color: '#ef4444' },
-  { name: 'McKinsey', stat: '75%', label: 'Berufe brauchen bis 2030 neue Digitalkompetenzen', year: '2023', color: '#f97316' },
-  { name: 'OECD', stat: 'Platz 28', label: 'Deutschland bei digitaler Bildung (von 38)', year: '2024', color: '#eab308' },
-  { name: 'Bitkom', stat: '86%', label: 'Lehrer fühlen sich für KI nicht qualifiziert', year: '2024', color: '#dc2626' },
-];
-
-const timelineData = [
-  { phase: 'Vorbereitung', months: 'Monate 1-6', color: '#3b82f6', items: ['Projektbekanntmachung', 'Bedarfserhebung', 'Kompetenzanalyse', 'Gruppeneinteilung'] },
-  { phase: 'Schulungen', months: 'Monate 7-12', color: '#8b5cf6', items: ['3-tägige Intensivschulungen', 'Erst Schulleitungen', 'Dann Lehrkräfte', 'Kleine Gruppen'] },
-  { phase: 'Pilotphase', months: 'Monate 13-18', color: '#06b6d4', items: ['Tool-Lizenzen', 'Studentische Hilfskräfte', 'Leuchtturm-Schulen', 'Wissenschaftliche Begleitung'] },
-  { phase: 'Abschluss', months: 'Ende Monat 18', color: '#10b981', items: ['Ergebnispräsentation', 'Best-Practice-Austausch', 'Jährlicher Fachtag'] },
-];
-
-const budgetData = [
-  { name: 'Schulungen', value: 180000, color: '#3b82f6' },
-  { name: 'Studentische Unterstützung', value: 25000, color: '#8b5cf6' },
-  { name: 'Lizenzfinanzierung', value: 15000, color: '#06b6d4' },
-  { name: 'Projektträger', value: 12000, color: '#f97316' },
-  { name: 'Fachtag & PR', value: 5000, color: '#10b981' },
-  { name: 'Pilotprojekte', value: 3000, color: '#eab308' },
-];
-
-const osnaBrueckData = [
-  { label: 'Startchancen-Schulen', value: 15, icon: School },
-  { label: 'Kinder mit Migrationshintergrund', value: '40%+', icon: Globe },
-  { label: 'Geplante Teilnehmer', value: '300+', icon: Users },
-  { label: 'Projektlaufzeit', value: '18 Monate', icon: Calendar },
-];
-
-export default function DigitalisierungsKonzept() {
-  const [activeSection, setActiveSection] = useState('overview');
-  const [activePhase, setActivePhase] = useState(0);
-
-  const sections = [
-    { id: 'overview', label: 'Überblick', icon: Target },
-    { id: 'urgency', label: 'Dringlichkeit', icon: AlertTriangle },
-    { id: 'timeline', label: 'Zeitplan', icon: Calendar },
-    { id: 'training', label: 'Schulungen', icon: GraduationCap },
-    { id: 'pilot', label: 'Pilotphase', icon: Lightbulb },
-    { id: 'budget', label: 'Budget', icon: Euro },
-  ];
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
-      {/* Hero Section */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20" />
-        <div className="relative px-6 py-12 max-w-6xl mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <Brain className="w-10 h-10 text-blue-400" />
-            <span className="text-blue-400 font-semibold tracking-wide uppercase text-sm">Bildungsinitiative 2025</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-            Digitalisierung & KI in Grundschulen Osnabrück
-          </h1>
-          <p className="text-xl text-slate-300 max-w-3xl mb-8">
-            Zukunftsorientierte Bildungstransformation für Stadt und Landkreis – Pädagogik vor Technik
-          </p>
-          
-          {/* Key Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {osnaBrueckData.map((item, i) => (
-              <div key={i} className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-                <item.icon className="w-6 h-6 text-blue-400 mb-2" />
-                <div className="text-2xl font-bold text-white">{item.value}</div>
-                <div className="text-sm text-slate-400">{item.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Navigation */}
-      <div className="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-sm border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex gap-1 overflow-x-auto py-2">
-            {sections.map((section) => (
-              <button
-                key={section.id}
-                onClick={() => setActiveSection(section.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all whitespace-nowrap ${
-                  activeSection === section.id
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-white'
-                }`}
-              >
-                <section.icon className="w-4 h-4" />
-                {section.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Content Sections */}
-      <div className="max-w-6xl mx-auto px-6 py-8">
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitalisierung & KI in Grundschulen Osnabrück</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         
-        {/* Overview Section */}
-        {activeSection === 'overview' && (
-          <div className="space-y-8">
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-gradient-to-br from-blue-600/20 to-blue-800/20 rounded-2xl p-6 border border-blue-500/20">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Target className="w-5 h-5 text-blue-400" />
-                  Vision & Ziel
-                </h3>
-                <p className="text-slate-300 mb-4">
-                  Alle Grundschulen in Stadt und Landkreis Osnabrück erhalten das Angebot, 
-                  innerhalb von <span className="text-blue-400 font-semibold">18 Monaten</span> digital kompetent zu werden.
-                </p>
-                <div className="space-y-2">
-                  {['Über 300 geschulte Multiplikatoren', 'Praxisorientierte Tool-Anwendung', 'Jährlicher Fachtag'].map((item, i) => (
-                    <div key={i} className="flex items-center gap-2 text-sm">
-                      <CheckCircle className="w-4 h-4 text-green-400" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
+        * { font-family: 'Inter', sans-serif; }
+        
+        :root {
+            --primary: #3b82f6;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #93c5fd 50%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(59, 130, 246, 0.25);
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            background-size: 200% 100%;
+            animation: shimmer 2s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .timeline-dot {
+            position: relative;
+        }
+        
+        .timeline-dot::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: currentColor;
+            border-radius: 50%;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .nav-pill {
+            transition: all 0.2s ease;
+        }
+        
+        .nav-pill.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .study-card {
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+        
+        .study-card:hover {
+            border-left-width: 8px;
+        }
+        
+        .counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .section { display: none; }
+        .section.active { display: block; }
+        
+        .tooltip {
+            position: relative;
+        }
+        
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 100;
+        }
+        
+        .ring-animation {
+            animation: ring 2s ease-out infinite;
+        }
+        
+        @keyframes ring {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            100% { box-shadow: 0 0 0 20px rgba(59, 130, 246, 0); }
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-cyan-600/20"></div>
+        <div class="absolute top-20 right-20 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl floating"></div>
+        <div class="absolute bottom-10 left-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl floating" style="animation-delay: 1s"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 py-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center ring-animation">
+                    <i class="fas fa-brain text-xl"></i>
                 </div>
-              </div>
-              
-              <div className="bg-gradient-to-br from-purple-600/20 to-purple-800/20 rounded-2xl p-6 border border-purple-500/20">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Lightbulb className="w-5 h-5 text-purple-400" />
-                  Kernprinzip
-                </h3>
-                <div className="text-3xl font-bold text-purple-300 mb-2">Pädagogik vor Technik</div>
-                <p className="text-slate-300">
-                  Es geht um Methodenkompetenz, nicht um Hardware! 
-                  Digital kompetente Lehrkräfte sind die entscheidenden Multiplikatoren.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-              <h3 className="text-xl font-bold mb-6">Herausforderungen in Osnabrück</h3>
-              <div className="grid md:grid-cols-3 gap-4">
-                {[
-                  { title: 'Heterogene Klassen', desc: 'Individuelle Förderung durch digitale Tools notwendig', icon: Users },
-                  { title: 'DaZ-Förderung', desc: 'Ressourcenintensive Sprachförderung optimieren', icon: BookOpen },
-                  { title: 'Startchancen-Schulen', desc: '15 Schulen mit besonderem Förderbedarf in Mathe & Deutsch', icon: School },
-                ].map((item, i) => (
-                  <div key={i} className="bg-white/5 rounded-xl p-4">
-                    <item.icon className="w-8 h-8 text-blue-400 mb-3" />
-                    <h4 className="font-semibold mb-1">{item.title}</h4>
-                    <p className="text-sm text-slate-400">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Urgency Section */}
-        {activeSection === 'urgency' && (
-          <div className="space-y-8">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold mb-2">Warum jetzt handeln?</h2>
-              <p className="text-slate-400">Aktuelle Studien zeigen den dringenden Handlungsbedarf</p>
+                <span class="text-blue-400 font-semibold tracking-widest uppercase text-sm">Bildungsinitiative 2025</span>
             </div>
             
-            <div className="grid md:grid-cols-2 gap-4">
-              {studyData.map((study, i) => (
-                <div 
-                  key={i} 
-                  className="bg-white/5 rounded-xl p-5 border border-white/10 hover:border-white/20 transition-all"
-                >
-                  <div className="flex items-start justify-between mb-3">
-                    <span className="text-sm text-slate-400">{study.name} ({study.year})</span>
-                    <span 
-                      className="px-2 py-1 rounded text-xs font-semibold"
-                      style={{ backgroundColor: study.color + '20', color: study.color }}
-                    >
-                      Studie
-                    </span>
-                  </div>
-                  <div className="text-4xl font-bold mb-2" style={{ color: study.color }}>{study.stat}</div>
-                  <p className="text-slate-300">{study.label}</p>
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 gradient-text leading-tight">
+                Digitalisierung & KI<br>in Grundschulen Osnabrück
+            </h1>
+            
+            <p class="text-xl text-slate-300 max-w-3xl mb-10">
+                Zukunftsorientierte Bildungstransformation für Stadt und Landkreis — 
+                <span class="text-blue-400 font-semibold">Pädagogik vor Technik</span>
+            </p>
+            
+            <!-- Key Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="glass rounded-2xl p-5 card-hover">
+                    <i class="fas fa-school text-blue-400 text-2xl mb-3"></i>
+                    <div class="text-4xl font-bold text-white counter" data-target="100">~100</div>
+                    <div class="text-sm text-slate-400">Grundschulen in der Region</div>
+                    <div class="text-xs text-slate-500 mt-1">Stadt + Landkreis</div>
                 </div>
-              ))}
+                <div class="glass rounded-2xl p-5 card-hover">
+                    <i class="fas fa-users text-purple-400 text-2xl mb-3"></i>
+                    <div class="text-4xl font-bold text-white">300+</div>
+                    <div class="text-sm text-slate-400">Geplante Teilnehmer</div>
+                    <div class="text-xs text-slate-500 mt-1">Multiplikatoren</div>
+                </div>
+                <div class="glass rounded-2xl p-5 card-hover">
+                    <i class="fas fa-calendar-alt text-cyan-400 text-2xl mb-3"></i>
+                    <div class="text-4xl font-bold text-white">18</div>
+                    <div class="text-sm text-slate-400">Monate Projektlaufzeit</div>
+                    <div class="text-xs text-slate-500 mt-1">Strukturierter Ablauf</div>
+                </div>
+                <div class="glass rounded-2xl p-5 card-hover">
+                    <i class="fas fa-euro-sign text-green-400 text-2xl mb-3"></i>
+                    <div class="text-4xl font-bold text-white">240k</div>
+                    <div class="text-sm text-slate-400">Gesamtbudget</div>
+                    <div class="text-xs text-slate-500 mt-1">Euro</div>
+                </div>
             </div>
+        </div>
+    </header>
 
-            <div className="bg-gradient-to-r from-amber-600/20 to-red-600/20 rounded-2xl p-6 border border-amber-500/30">
-              <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                <Clock className="w-5 h-5 text-amber-400" />
-                Das kritische Zeitfenster
-              </h3>
-              <div className="grid md:grid-cols-3 gap-4">
-                {[
-                  { title: '6-10 Jahre', desc: 'Höchste Lernfähigkeit und Offenheit für neue Technologien' },
-                  { title: 'Neurowissenschaft', desc: 'Grundschulzeit prägt digitale Kompetenzen fürs Leben' },
-                  { title: 'Bildungsgerechtigkeit', desc: 'Frühzeitige Förderung verhindert digitale Spaltung' },
-                ].map((item, i) => (
-                  <div key={i} className="bg-black/20 rounded-lg p-4">
-                    <div className="text-amber-400 font-bold mb-1">{item.title}</div>
-                    <p className="text-sm text-slate-300">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-dark border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex gap-2 overflow-x-auto py-3 scrollbar-hide">
+                <button onclick="showSection('overview')" class="nav-pill active px-5 py-2.5 rounded-xl font-medium whitespace-nowrap flex items-center gap-2 text-sm">
+                    <i class="fas fa-compass"></i> Überblick
+                </button>
+                <button onclick="showSection('urgency')" class="nav-pill px-5 py-2.5 rounded-xl font-medium whitespace-nowrap flex items-center gap-2 text-slate-400 hover:text-white text-sm">
+                    <i class="fas fa-exclamation-triangle"></i> Dringlichkeit
+                </button>
+                <button onclick="showSection('studies')" class="nav-pill px-5 py-2.5 rounded-xl font-medium whitespace-nowrap flex items-center gap-2 text-slate-400 hover:text-white text-sm">
+                    <i class="fas fa-chart-bar"></i> Studien
+                </button>
+                <button onclick="showSection('timeline')" class="nav-pill px-5 py-2.5 rounded-xl font-medium whitespace-nowrap flex items-center gap-2 text-slate-400 hover:text-white text-sm">
+                    <i class="fas fa-stream"></i> Zeitplan
+                </button>
+                <button onclick="showSection('training')" class="nav-pill px-5 py-2.5 rounded-xl font-medium whitespace-nowrap flex items-center gap-2 text-slate-400 hover:text-white text-sm">
+                    <i class="fas fa-chalkboard-teacher"></i> Schulungen
+                </button>
+                <button onclick="showSection('pilot')" class="nav-pill px-5 py-2.5 rounded-xl font-medium whitespace-nowrap flex items-center gap-2 text-slate-400 hover:text-white text-sm">
+                    <i class="fas fa-flask"></i> Pilotphase
+                </button>
+                <button onclick="showSection('budget')" class="nav-pill px-5 py-2.5 rounded-xl font-medium whitespace-nowrap flex items-center gap-2 text-slate-400 hover:text-white text-sm">
+                    <i class="fas fa-coins"></i> Budget
+                </button>
             </div>
+        </div>
+    </nav>
 
-            <div className="bg-white/5 rounded-xl p-6">
-              <h4 className="font-semibold mb-4">Quellenverzeichnis</h4>
-              <div className="text-sm text-slate-400 space-y-2">
-                <p>• Goldman Sachs (2023): "The Potentially Large Effects of AI on Economic Growth"</p>
-                <p>• McKinsey Global Institute (2023): "The State of AI in 2023: Generative AI's Breakout Year"</p>
-                <p>• OECD (2024): "PISA 2022 Results: Digital Skills and Learning"</p>
-                <p>• Bitkom (2024): "Digitalisierung der Schulen 2024"</p>
-                <p>• Blakemore & Mills (2014): Annual Review of Psychology – Kritisches Zeitfenster</p>
-                <p>• EU AI Act (2024): Verordnung (EU) 2024/1689</p>
-              </div>
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        
+        <!-- Overview Section -->
+        <section id="overview" class="section active fade-in">
+            <div class="grid lg:grid-cols-2 gap-8 mb-10">
+                <!-- Vision Card -->
+                <div class="glass rounded-3xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
+                    <div class="relative">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-bullseye text-blue-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Vision & Ziel</h3>
+                        </div>
+                        <p class="text-slate-300 mb-6 leading-relaxed">
+                            Alle Grundschulen in Stadt und Landkreis Osnabrück erhalten das Angebot, 
+                            innerhalb von <span class="text-blue-400 font-semibold">18 Monaten</span> digital kompetent zu werden.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 text-sm">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Über 300 geschulte Multiplikatoren</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Praxisorientierte Tool-Anwendung</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm">
+                                <i class="fas fa-check-circle text-green-400"></i>
+                                <span>Jährlicher Fachtag als dauerhafte Institution</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Principle Card -->
+                <div class="glass rounded-3xl p-8 relative overflow-hidden bg-gradient-to-br from-purple-600/10 to-transparent">
+                    <div class="absolute bottom-0 left-0 w-40 h-40 bg-purple-500/10 rounded-full blur-2xl"></div>
+                    <div class="relative">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-purple-500/20 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-lightbulb text-purple-400"></i>
+                            </div>
+                            <h3 class="text-xl font-bold">Kernprinzip</h3>
+                        </div>
+                        <div class="text-4xl font-bold text-purple-300 mb-4">Pädagogik vor Technik</div>
+                        <p class="text-slate-300 leading-relaxed">
+                            Es geht um Methodenkompetenz, nicht um Hardware! 
+                            Digital kompetente Lehrkräfte sind die entscheidenden Multiplikatoren — 
+                            sie prägen nachhaltig die Lernbiografien tausender Kinder.
+                        </p>
+                    </div>
+                </div>
             </div>
-          </div>
-        )}
-
-        {/* Timeline Section */}
-        {activeSection === 'timeline' && (
-          <div className="space-y-8">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold mb-2">Projektlaufzeit: 18 Monate</h2>
-              <p className="text-slate-400">Strukturierter Ablauf für nachhaltigen Erfolg</p>
+            
+            <!-- Regional Stats -->
+            <div class="glass rounded-3xl p-8 mb-10">
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-3">
+                    <i class="fas fa-map-marker-alt text-cyan-400"></i>
+                    Region Osnabrück — Schullandschaft
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass rounded-2xl p-5 stat-card" style="--primary: #3b82f6">
+                        <div class="text-sm text-slate-400 mb-2">Stadt Osnabrück</div>
+                        <div class="text-3xl font-bold text-blue-400">~25</div>
+                        <div class="text-sm text-slate-500">Grundschulen</div>
+                        <div class="mt-3 text-xs text-slate-400">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Alle als Ganztagsschulen (seit 2024)
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-5 stat-card" style="--primary: #8b5cf6">
+                        <div class="text-sm text-slate-400 mb-2">Landkreis Osnabrück</div>
+                        <div class="text-3xl font-bold text-purple-400">~75</div>
+                        <div class="text-sm text-slate-500">Grundschulen</div>
+                        <div class="mt-3 text-xs text-slate-400">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            144 Schulen gesamt, 52.000 Schüler
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-5 stat-card" style="--primary: #10b981">
+                        <div class="text-sm text-slate-400 mb-2">Gesamt</div>
+                        <div class="text-3xl font-bold text-green-400">~100</div>
+                        <div class="text-sm text-slate-500">Grundschulen</div>
+                        <div class="mt-3 text-xs text-slate-400">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Potenzielle Projektteilnehmer
+                        </div>
+                    </div>
+                </div>
             </div>
+            
+            <!-- Challenges -->
+            <div class="glass rounded-3xl p-8">
+                <h3 class="text-xl font-bold mb-6">Herausforderungen in Osnabrück</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass-dark rounded-2xl p-6 card-hover">
+                        <div class="w-12 h-12 bg-amber-500/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-users text-amber-400 text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">Heterogene Klassen</h4>
+                        <p class="text-sm text-slate-400">40%+ Kinder mit Migrationshintergrund in vielen Schulen erfordern individuelle Förderung</p>
+                    </div>
+                    <div class="glass-dark rounded-2xl p-6 card-hover">
+                        <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-language text-cyan-400 text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">DaZ-Förderung</h4>
+                        <p class="text-sm text-slate-400">Ressourcenintensive Sprachförderung (Deutsch als Zweitsprache) zeitlich kaum machbar</p>
+                    </div>
+                    <div class="glass-dark rounded-2xl p-6 card-hover">
+                        <div class="w-12 h-12 bg-rose-500/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-star text-rose-400 text-xl"></i>
+                        </div>
+                        <h4 class="font-semibold mb-2">Startchancen-Schulen</h4>
+                        <p class="text-sm text-slate-400">15 Schulen mit besonderem Förderbedarf in Mathematik und Deutsch</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-            <div className="relative">
-              {/* Timeline line */}
-              <div className="absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-purple-500 to-green-500 rounded-full hidden md:block" />
-              
-              <div className="space-y-6">
-                {timelineData.map((phase, i) => (
-                  <div 
-                    key={i}
-                    className={`relative md:pl-20 cursor-pointer transition-all ${activePhase === i ? 'scale-100' : 'scale-98 opacity-80'}`}
-                    onClick={() => setActivePhase(i)}
-                  >
-                    {/* Timeline dot */}
-                    <div 
-                      className="absolute left-5 w-7 h-7 rounded-full border-4 border-slate-900 hidden md:flex items-center justify-center"
-                      style={{ backgroundColor: phase.color }}
-                    >
-                      <div className="w-2 h-2 bg-white rounded-full" />
+        <!-- Urgency Section -->
+        <section id="urgency" class="section fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Warum jetzt handeln?</h2>
+                <p class="text-slate-400 text-lg">Die Daten sprechen eine klare Sprache</p>
+            </div>
+            
+            <!-- Alarming Stats -->
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <div class="study-card glass rounded-2xl p-6 border-l-red-500 card-hover">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm text-slate-400">Goldman Sachs (2023)</span>
+                        <span class="px-2 py-1 bg-red-500/20 text-red-400 rounded text-xs font-semibold">Weltweit</span>
+                    </div>
+                    <div class="text-5xl font-bold text-red-400 mb-2">300 Mio.</div>
+                    <p class="text-slate-300">Arbeitsplätze weltweit durch KI betroffen</p>
+                </div>
+                
+                <div class="study-card glass rounded-2xl p-6 border-l-orange-500 card-hover">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm text-slate-400">McKinsey (2023)</span>
+                        <span class="px-2 py-1 bg-orange-500/20 text-orange-400 rounded text-xs font-semibold">Prognose</span>
+                    </div>
+                    <div class="text-5xl font-bold text-orange-400 mb-2">75%</div>
+                    <p class="text-slate-300">aller Berufe erfordern bis 2030 neue digitale Kompetenzen</p>
+                </div>
+                
+                <div class="study-card glass rounded-2xl p-6 border-l-yellow-500 card-hover">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm text-slate-400">OECD PISA (2024)</span>
+                        <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded text-xs font-semibold">Ranking</span>
+                    </div>
+                    <div class="text-5xl font-bold text-yellow-400 mb-2">Platz 28</div>
+                    <p class="text-slate-300">Deutschland bei digitaler Bildung (von 38 Ländern)</p>
+                </div>
+                
+                <div class="study-card glass rounded-2xl p-6 border-l-rose-500 card-hover">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="text-sm text-slate-400">Bitkom (2024)</span>
+                        <span class="px-2 py-1 bg-rose-500/20 text-rose-400 rounded text-xs font-semibold">Umfrage</span>
+                    </div>
+                    <div class="text-5xl font-bold text-rose-400 mb-2">86%</div>
+                    <p class="text-slate-300">der deutschen Lehrer fühlen sich für KI-Einsatz nicht qualifiziert</p>
+                </div>
+            </div>
+            
+            <!-- Critical Window -->
+            <div class="glass rounded-3xl p-8 bg-gradient-to-r from-amber-600/10 to-red-600/10 border border-amber-500/20">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                    <i class="fas fa-hourglass-half text-amber-400"></i>
+                    Das kritische Zeitfenster
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass-dark rounded-2xl p-5">
+                        <div class="text-amber-400 font-bold text-xl mb-2">6-10 Jahre</div>
+                        <p class="text-sm text-slate-300">Höchste Lernfähigkeit und Offenheit für neue Technologien (Blakemore & Mills, 2014)</p>
+                    </div>
+                    <div class="glass-dark rounded-2xl p-5">
+                        <div class="text-amber-400 font-bold text-xl mb-2">Neurowissenschaft</div>
+                        <p class="text-sm text-slate-300">Grundschulzeit prägt digitale Kompetenzen fürs Leben — verpasste Jahre sind schwer aufzuholen</p>
+                    </div>
+                    <div class="glass-dark rounded-2xl p-5">
+                        <div class="text-amber-400 font-bold text-xl mb-2">Bildungsgerechtigkeit</div>
+                        <p class="text-sm text-slate-300">Frühzeitige Förderung verhindert digitale Spaltung (Bertelsmann Stiftung, 2023)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Studies Section -->
+        <section id="studies" class="section fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Wissenschaftliche Grundlage</h2>
+                <p class="text-slate-400 text-lg">Studien zu Digitalisierung in der (Grund-)Schulbildung</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-6 mb-10">
+                <!-- Bertelsmann -->
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-university text-blue-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Bertelsmann Stiftung</h4>
+                            <p class="text-sm text-slate-400">Monitor Digitale Bildung (2017)</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="glass-dark rounded-xl p-4">
+                            <div class="text-3xl font-bold text-blue-400">8%</div>
+                            <p class="text-sm text-slate-400">der Schulleitungen messen Digitalisierung strategische Bedeutung bei</p>
+                        </div>
+                        <p class="text-sm text-slate-300">Schulen fehlt ein Konzept zum Einsatz digitaler Lernmittel. Weiterbildung müssen Lehrkräfte selbst organisieren.</p>
+                    </div>
+                </div>
+                
+                <!-- Bitkom Eltern -->
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-poll text-purple-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Bitkom Elternumfrage</h4>
+                            <p class="text-sm text-slate-400">2023</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="glass-dark rounded-xl p-4">
+                            <div class="text-3xl font-bold text-purple-400">68%</div>
+                            <p class="text-sm text-slate-400">der Eltern bewerten Digitalisierung an Schulen mit Note 4 oder schlechter</p>
+                        </div>
+                        <p class="text-sm text-slate-300">Trotz Corona-Krise keine wesentlichen Verbesserungen bei der Digitalisierung.</p>
+                    </div>
+                </div>
+                
+                <!-- ifo -->
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-chart-line text-cyan-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">ifo Bildungsbarometer</h4>
+                            <p class="text-sm text-slate-400">2024</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="glass-dark rounded-xl p-4">
+                            <div class="text-3xl font-bold text-cyan-400">78%</div>
+                            <p class="text-sm text-slate-400">fordern höhere Staatsausgaben für Schulen</p>
+                        </div>
+                        <p class="text-sm text-slate-300">79% erwarten negative Auswirkungen durch Lehrkräftemangel. Deutsche sind bei Digitalisierung und KI gespalten.</p>
+                    </div>
+                </div>
+                
+                <!-- PISA -->
+                <div class="glass rounded-2xl p-6 card-hover">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-globe text-green-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">PISA Sonderauswertung</h4>
+                            <p class="text-sm text-slate-400">2020/2024</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="glass-dark rounded-xl p-4">
+                            <div class="text-3xl font-bold text-green-400">30%</div>
+                            <p class="text-sm text-slate-400">der deutschen Lehrkräfte konnten digitale Plattformen nutzen</p>
+                        </div>
+                        <p class="text-sm text-slate-300">Deutschland auf Platz 66 international bei digitaler Infrastruktur während Corona.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Studies -->
+            <div class="glass rounded-2xl p-6">
+                <h4 class="font-bold mb-4">Weitere relevante Quellen</h4>
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="glass-dark rounded-xl p-4">
+                        <div class="font-semibold text-slate-300">Goldman Sachs (2023)</div>
+                        <p class="text-slate-400">"The Potentially Large Effects of AI on Economic Growth"</p>
+                    </div>
+                    <div class="glass-dark rounded-xl p-4">
+                        <div class="font-semibold text-slate-300">McKinsey Global Institute (2023)</div>
+                        <p class="text-slate-400">"The State of AI in 2023: Generative AI's Breakout Year"</p>
+                    </div>
+                    <div class="glass-dark rounded-xl p-4">
+                        <div class="font-semibold text-slate-300">EU AI Act (2024)</div>
+                        <p class="text-slate-400">Verordnung (EU) 2024/1689 — Rechtlicher Rahmen für KI in Bildung</p>
+                    </div>
+                    <div class="glass-dark rounded-xl p-4">
+                        <div class="font-semibold text-slate-300">Blakemore & Mills (2014)</div>
+                        <p class="text-slate-400">Annual Review of Psychology — Kritische Zeitfenster in der Entwicklung</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="section fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Projektlaufzeit: 18 Monate</h2>
+                <p class="text-slate-400 text-lg">Strukturierter Ablauf für nachhaltigen Erfolg</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500 via-purple-500 via-cyan-500 to-green-500 rounded-full hidden md:block"></div>
+                
+                <div class="space-y-8">
+                    <!-- Phase 1 -->
+                    <div class="relative md:pl-20">
+                        <div class="absolute left-5 w-7 h-7 bg-blue-500 rounded-full border-4 border-slate-900 hidden md:block z-10"></div>
+                        <div class="glass rounded-2xl p-6 border-l-4 border-blue-500 card-hover" onclick="togglePhase(this)">
+                            <div class="flex items-center gap-3 mb-4 cursor-pointer">
+                                <span class="px-4 py-1.5 bg-blue-500 rounded-full text-sm font-semibold">Monate 1-6</span>
+                                <h3 class="text-xl font-bold">Vorbereitung</h3>
+                                <i class="fas fa-chevron-down ml-auto text-slate-400 transition-transform"></i>
+                            </div>
+                            <div class="phase-content grid md:grid-cols-2 gap-3">
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-bullhorn text-blue-400"></i> Bekanntmachung an allen Grundschulen
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-clipboard-list text-blue-400"></i> Bedarfserhebung und Kompetenzanalyse
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-users-cog text-blue-400"></i> Gruppeneinteilung nach Kenntnisstand
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-tools text-blue-400"></i> Auswahl geeigneter KI-Tools
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     
-                    <div 
-                      className="rounded-2xl p-6 border transition-all"
-                      style={{ 
-                        backgroundColor: activePhase === i ? phase.color + '20' : 'rgba(255,255,255,0.05)',
-                        borderColor: activePhase === i ? phase.color + '50' : 'rgba(255,255,255,0.1)'
-                      }}
-                    >
-                      <div className="flex items-center gap-3 mb-3">
-                        <span 
-                          className="px-3 py-1 rounded-full text-sm font-semibold"
-                          style={{ backgroundColor: phase.color, color: 'white' }}
-                        >
-                          {phase.months}
-                        </span>
-                        <h3 className="text-xl font-bold">{phase.phase}</h3>
-                      </div>
-                      <div className="grid grid-cols-2 gap-2">
-                        {phase.items.map((item, j) => (
-                          <div key={j} className="flex items-center gap-2 text-sm text-slate-300">
-                            <ChevronRight className="w-4 h-4" style={{ color: phase.color }} />
-                            {item}
-                          </div>
-                        ))}
-                      </div>
+                    <!-- Phase 2 -->
+                    <div class="relative md:pl-20">
+                        <div class="absolute left-5 w-7 h-7 bg-purple-500 rounded-full border-4 border-slate-900 hidden md:block z-10"></div>
+                        <div class="glass rounded-2xl p-6 border-l-4 border-purple-500 card-hover">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-4 py-1.5 bg-purple-500 rounded-full text-sm font-semibold">Monate 7-12</span>
+                                <h3 class="text-xl font-bold">Schulungen</h3>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-3">
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-chalkboard-teacher text-purple-400"></i> 3-tägige Intensivschulungen
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-user-tie text-purple-400"></i> Erst Schulleitungen, dann Lehrkräfte
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-users text-purple-400"></i> Kleine Gruppen für intensive Betreuung
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-hands-helping text-purple-400"></i> Praxisphasen mit Anwendung
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-green-600/20 rounded-xl p-6 border border-green-500/30 mt-8">
-              <h4 className="font-bold text-green-400 mb-2">Nach Projektabschluss</h4>
-              <p className="text-slate-300">
-                Jährlicher Fachtag Digitalisierung als dauerhafte Institution für 
-                kontinuierlichen Wissenstransfer und Innovation
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* Training Section */}
-        {activeSection === 'training' && (
-          <div className="space-y-8">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold mb-2">Innovatives Schulungskonzept</h2>
-              <p className="text-slate-400">Monat 7-12: Intensive Qualifizierung in zwei Phasen</p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* Phase 1: Schulleitungen */}
-              <div className="bg-gradient-to-br from-blue-600/20 to-blue-800/20 rounded-2xl p-6 border border-blue-500/20">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold">1</div>
-                  <div>
-                    <h3 className="text-xl font-bold">Schulleitungen</h3>
-                    <p className="text-sm text-blue-400">als digitale Vorreiter</p>
-                  </div>
-                </div>
-                <p className="text-sm text-slate-400 mb-4">Akzeptanz beginnt an der Spitze!</p>
-                <div className="space-y-3">
-                  {[
-                    { title: 'Rechtssicherer KI-Einsatz', desc: 'AI-Act, Datenschutz, Urheberrecht' },
-                    { title: 'Deep Researches', desc: 'Evidenzbasierte Methoden weltweit' },
-                    { title: 'Digitale Schulentwicklung', desc: 'Strategie, Medienkonzepte, Change Management' },
-                    { title: 'Verwaltungsdigitalisierung', desc: 'KI-gestützte Prozesse' },
-                    { title: 'Führungskommunikation', desc: 'Elterninfo, Öffentlichkeitsarbeit' },
-                  ].map((item, i) => (
-                    <div key={i} className="bg-black/20 rounded-lg p-3">
-                      <div className="font-semibold text-blue-300">{item.title}</div>
-                      <div className="text-sm text-slate-400">{item.desc}</div>
+                    
+                    <!-- Phase 3 -->
+                    <div class="relative md:pl-20">
+                        <div class="absolute left-5 w-7 h-7 bg-cyan-500 rounded-full border-4 border-slate-900 hidden md:block z-10"></div>
+                        <div class="glass rounded-2xl p-6 border-l-4 border-cyan-500 card-hover">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-4 py-1.5 bg-cyan-500 rounded-full text-sm font-semibold">Monate 13-18</span>
+                                <h3 class="text-xl font-bold">Pilotphase</h3>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-3">
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-key text-cyan-400"></i> Stiftungsfinanzierte Tool-Lizenzen
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-user-graduate text-cyan-400"></i> Studentische Hilfskräfte
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-flask text-cyan-400"></i> 2-4 Leuchtturm-Schulen
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-microscope text-cyan-400"></i> Wissenschaftliche Begleitung
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Phase 2: Lehrkräfte */}
-              <div className="bg-gradient-to-br from-purple-600/20 to-purple-800/20 rounded-2xl p-6 border border-purple-500/20">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center font-bold">2</div>
-                  <div>
-                    <h3 className="text-xl font-bold">Lehrkräfte</h3>
-                    <p className="text-sm text-purple-400">als Innovationstreiber</p>
-                  </div>
-                </div>
-                <p className="text-sm text-slate-400 mb-4">Praxisorientierte Kompetenzen</p>
-                <div className="space-y-3">
-                  {[
-                    { title: 'Digitale Produktion', desc: 'Podcasts, Videos, Arbeitsblätter, Leichte Sprache' },
-                    { title: 'Förderdiagnostik', desc: 'Digitale Tests, automatisierte Auswertung' },
-                    { title: 'Sprachförderung & DaZ', desc: 'KI-Tools für Sprachentwicklung' },
-                    { title: 'Mathematik', desc: 'Adaptive Lernpfade' },
-                    { title: 'Rechtssicherheit', desc: 'AI-Act, verantwortungsvoller Umgang' },
-                  ].map((item, i) => (
-                    <div key={i} className="bg-black/20 rounded-lg p-3">
-                      <div className="font-semibold text-purple-300">{item.title}</div>
-                      <div className="text-sm text-slate-400">{item.desc}</div>
+                    
+                    <!-- Phase 4 -->
+                    <div class="relative md:pl-20">
+                        <div class="absolute left-5 w-7 h-7 bg-green-500 rounded-full border-4 border-slate-900 hidden md:block z-10"></div>
+                        <div class="glass rounded-2xl p-6 border-l-4 border-green-500 card-hover">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-4 py-1.5 bg-green-500 rounded-full text-sm font-semibold">Ende Monat 18</span>
+                                <h3 class="text-xl font-bold">Abschluss-Fachtag</h3>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-3">
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-presentation text-green-400"></i> Präsentation aller Ergebnisse
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-exchange-alt text-green-400"></i> Best-Practice-Austausch
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-calendar-check text-green-400"></i> Etablierung als jährliches Event
+                                </div>
+                                <div class="flex items-center gap-2 text-sm text-slate-300">
+                                    <i class="fas fa-network-wired text-green-400"></i> Netzwerkbildung
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                  ))}
                 </div>
-              </div>
             </div>
-
-            <div className="bg-white/5 rounded-xl p-6 border border-white/10">
-              <h4 className="font-bold mb-4">Schlüsselfaktoren für den Erfolg</h4>
-              <div className="grid md:grid-cols-3 gap-4">
-                {[
-                  { icon: Users, title: 'Kleine Gruppen', desc: 'Intensive Betreuung' },
-                  { icon: Calendar, title: '3-tägige Schulungen', desc: 'Mit Praxisphasen' },
-                  { icon: CheckCircle, title: 'Sofort anwendbar', desc: 'Keine graue Theorie' },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-3">
-                    <item.icon className="w-6 h-6 text-green-400 mt-1" />
+            
+            <!-- After Project -->
+            <div class="glass rounded-2xl p-6 mt-10 bg-gradient-to-r from-green-600/10 to-emerald-600/10 border border-green-500/20">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-infinity text-green-400 text-2xl"></i>
                     <div>
-                      <div className="font-semibold">{item.title}</div>
-                      <div className="text-sm text-slate-400">{item.desc}</div>
+                        <h4 class="font-bold text-green-400">Nach Projektabschluss</h4>
+                        <p class="text-slate-300">Jährlicher Fachtag Digitalisierung als dauerhafte Institution für kontinuierlichen Wissenstransfer und Innovation</p>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Pilot Section */}
-        {activeSection === 'pilot' && (
-          <div className="space-y-8">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold mb-2">Pilotprojekte: Labor für die Zukunft</h2>
-              <p className="text-slate-400">Monat 13-18: Praktische Erprobung für alle teilnehmenden Schulen</p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-gradient-to-br from-cyan-600/20 to-cyan-800/20 rounded-2xl p-6 border border-cyan-500/20">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Lightbulb className="w-5 h-5 text-cyan-400" />
-                  Professionelle Tools
-                </h3>
-                <p className="text-slate-300 mb-4">
-                  Stiftungsfinanzierte Lizenzen für KI- und Digitalisierungstools
-                </p>
-                <ul className="space-y-2 text-sm">
-                  {['Adaptive Lernplattformen', 'KI-Diagnosesysteme', 'Content-Erstellungstools', 'Laufzeit: 6-12 Monate'].map((item, i) => (
-                    <li key={i} className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-cyan-400" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 p-3 bg-cyan-600/10 rounded-lg text-sm">
-                  <strong>Voraussetzung:</strong> Pädagogisches Konzept mit Einsatzplanung
                 </div>
-              </div>
-
-              <div className="bg-gradient-to-br from-orange-600/20 to-orange-800/20 rounded-2xl p-6 border border-orange-500/20">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Users className="w-5 h-5 text-orange-400" />
-                  Studentische Unterstützung
-                </h3>
-                <p className="text-slate-300 mb-4">
-                  Hilfskräfte auf Minijob-Basis für praktische Unterstützung
-                </p>
-                <ul className="space-y-2 text-sm">
-                  {['Studierende der Bildungswissenschaften', 'Informatik & Medienbildung', 'Technische Einrichtung', 'Möglichkeit für Abschlussarbeiten'].map((item, i) => (
-                    <li key={i} className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-orange-400" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
+        </section>
 
-            <div className="bg-white/5 rounded-xl p-6 border border-white/10">
-              <h4 className="font-bold mb-4">Schwerpunkte der Erprobung</h4>
-              <div className="grid md:grid-cols-3 gap-4">
-                {[
-                  { title: 'Diagnostik', desc: 'KI-gestützte Lernstandserhebungen zur frühzeitigen Erkennung von Förderbedarf', color: '#3b82f6' },
-                  { title: 'Individuelle Förderung', desc: 'Adaptive Lernpfade, die sich automatisch an jedes Kind anpassen', color: '#8b5cf6' },
-                  { title: 'Fortschrittsmessung', desc: 'Kontinuierliche Dokumentation durch intelligente Analysesysteme', color: '#10b981' },
-                ].map((item, i) => (
-                  <div key={i} className="bg-black/20 rounded-lg p-4">
-                    <div className="font-bold mb-2" style={{ color: item.color }}>{item.title}</div>
-                    <p className="text-sm text-slate-400">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+        <!-- Training Section -->
+        <section id="training" class="section fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Innovatives Schulungskonzept</h2>
+                <p class="text-slate-400 text-lg">Monat 7-12: Intensive Qualifizierung in zwei Phasen</p>
             </div>
-
-            <div className="bg-amber-600/20 rounded-xl p-6 border border-amber-500/30">
-              <h4 className="font-bold text-amber-400 mb-4">Kritische Fragen für die Pilotphase</h4>
-              <div className="grid md:grid-cols-2 gap-3 text-sm">
-                {[
-                  'Welche Tools eignen sich tatsächlich für 6-10-Jährige?',
-                  'Wie viel Bildschirmzeit ist pädagogisch vertretbar?',
-                  'Können KI-Tools Bildungsungleichheit verringern?',
-                  'Wie präzise sind KI-basierte Diagnosen?',
-                ].map((q, i) => (
-                  <div key={i} className="flex items-start gap-2">
-                    <span className="text-amber-400">?</span>
-                    <span className="text-slate-300">{q}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Budget Section */}
-        {activeSection === 'budget' && (
-          <div className="space-y-8">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold mb-2">Budgetübersicht</h2>
-              <p className="text-slate-400">Gesamtbudget: <span className="text-green-400 font-bold">240.000 €</span></p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-                <h4 className="font-bold mb-4">Kostenverteilung</h4>
-                <div className="h-64">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={budgetData}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={50}
-                        outerRadius={80}
-                        paddingAngle={2}
-                        dataKey="value"
-                      >
-                        {budgetData.map((entry, index) => (
-                          <Cell key={index} fill={entry.color} />
-                        ))}
-                      </Pie>
-                      <Legend 
-                        formatter={(value, entry) => (
-                          <span className="text-slate-300 text-sm">{value}</span>
-                        )}
-                      />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              <div className="space-y-3">
-                {budgetData.map((item, i) => (
-                  <div key={i} className="bg-white/5 rounded-lg p-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-                      <span>{item.name}</span>
+            
+            <div class="grid lg:grid-cols-2 gap-8 mb-10">
+                <!-- Phase 1: Schulleitungen -->
+                <div class="glass rounded-3xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl"></div>
+                    <div class="relative">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center text-2xl font-bold">1</div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Schulleitungen</h3>
+                                <p class="text-blue-400">als digitale Vorreiter</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-6 italic">"Akzeptanz beginnt an der Spitze!"</p>
+                        <div class="space-y-3">
+                            <div class="glass-dark rounded-xl p-4">
+                                <div class="font-semibold text-blue-300 mb-1">Rechtssicherer KI-Einsatz</div>
+                                <p class="text-sm text-slate-400">AI-Act-Konformität, Datenschutz, Urheberrecht</p>
+                            </div>
+                            <div class="glass-dark rounded-xl p-4">
+                                <div class="font-semibold text-blue-300 mb-1">Deep Researches</div>
+                                <p class="text-sm text-slate-400">Evidenzbasierte Unterrichtsmethoden weltweit</p>
+                            </div>
+                            <div class="glass-dark rounded-xl p-4">
+                                <div class="font-semibold text-blue-300 mb-1">Digitale Schulentwicklung</div>
+                                <p class="text-sm text-slate-400">Strategie, Medienkonzepte, Change Management</p>
+                            </div>
+                            <div class="glass-dark rounded-xl p-4">
+                                <div class="font-semibold text-blue-300 mb-1">Führungskommunikation</div>
+                                <p class="text-sm text-slate-400">Elterninfo, Öffentlichkeitsarbeit, Krisenkommunikation</p>
+                            </div>
+                        </div>
                     </div>
-                    <span className="font-bold">{item.value.toLocaleString('de-DE')} €</span>
-                  </div>
-                ))}
-                <div className="bg-green-600/20 rounded-lg p-4 flex items-center justify-between border border-green-500/30">
-                  <span className="font-bold">Gesamt</span>
-                  <span className="font-bold text-green-400">240.000 €</span>
                 </div>
-              </div>
+                
+                <!-- Phase 2: Lehrkräfte -->
+                <div class="glass rounded-3xl p-8 relative overflow-hidden">
+                    <div class="absolute bottom-0 left-0 w-40 h-40 bg-purple-500/10 rounded-full blur-3xl"></div>
+                    <div class="relative">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl flex items-center justify-center text-2xl font-bold">2</div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Lehrkräfte</h3>
+                                <p class="text-purple-400">als Innovationstreiber</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-6 italic">"Praxisorientierte Kompetenzen für den Unterricht"</p>
+                        <div class="space-y-3">
+                            <div class="glass-dark rounded-xl p-4">
+                                <div class="font-semibold text-purple-300 mb-1">Digitale Produktion</div>
+                                <p class="text-sm text-slate-400">Podcasts, Videos, Arbeitsblätter, Leichte Sprache</p>
+                            </div>
+                            <div class="glass-dark rounded-xl p-4">
+                                <div class="font-semibold text-purple-300 mb-1">Förderdiagnostik</div>
+                                <p class="text-sm text-slate-400">Digitale Tests, automatisierte Auswertung</p>
+                            </div>
+                            <div class="glass-dark rounded-xl p-4">
+                                <div class="font-semibold text-purple-300 mb-1">Sprachförderung & DaZ</div>
+                                <p class="text-sm text-slate-400">KI-Tools für Sprachentwicklung</p>
+                            </div>
+                            <div class="glass-dark rounded-xl p-4">
+                                <div class="font-semibold text-purple-300 mb-1">Adaptive Mathematik</div>
+                                <p class="text-sm text-slate-400">Individuelle Lernpfade für jeden Schüler</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-            <div className="bg-blue-600/20 rounded-xl p-6 border border-blue-500/30">
-              <h4 className="font-bold text-blue-400 mb-2">Hinweis</h4>
-              <p className="text-slate-300 text-sm">
-                Projektmanagement & Koordination: 0 € – Projektleitung, Administrative Unterstützung 
-                und Evaluation werden durch bestehende Ressourcen abgedeckt.
-              </p>
+            
+            <!-- Success Factors -->
+            <div class="glass rounded-2xl p-8">
+                <h4 class="text-xl font-bold mb-6">Schlüsselfaktoren für den Erfolg</h4>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-users text-green-400"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Kleine Gruppen</h5>
+                            <p class="text-sm text-slate-400">Intensive Betreuung für maximalen Lernerfolg</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-calendar-week text-green-400"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">3-tägige Schulungen</h5>
+                            <p class="text-sm text-slate-400">Mit Praxisphasen (1 Woche Pause dazwischen)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-rocket text-green-400"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-1">Sofort anwendbar</h5>
+                            <p class="text-sm text-slate-400">Keine graue Theorie — direkte Umsetzung</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        )}
-      </div>
+        </section>
 
-      {/* Footer CTA */}
-      <div className="bg-gradient-to-r from-blue-600/30 to-purple-600/30 border-t border-white/10">
-        <div className="max-w-6xl mx-auto px-6 py-12 text-center">
-          <h3 className="text-2xl font-bold mb-4">
-            "Die entscheidende Frage ist nicht, ob wir digitalisieren, sondern wie schnell und wie gut wir es schaffen."
-          </h3>
-          <p className="text-slate-400 mb-6">
-            Osnabrück wird zum Leuchtturm der Bildungsdigitalisierung – nicht als theoretisches Konzept, 
-            sondern als gelebte Praxis mit klarem Zeitrahmen und messbaren Erfolgen.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            {['300+ Multiplikatoren', 'Erprobte Best-Practice', 'Nachhaltiges Netzwerk', 'Messbare Erfolge'].map((item, i) => (
-              <span key={i} className="px-4 py-2 bg-white/10 rounded-full text-sm flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-green-400" />
-                {item}
-              </span>
-            ))}
-          </div>
+        <!-- Pilot Section -->
+        <section id="pilot" class="section fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Pilotprojekte: Labor für die Zukunft</h2>
+                <p class="text-slate-400 text-lg">Monat 13-18: Praktische Erprobung für alle teilnehmenden Schulen</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8 mb-10">
+                <!-- Tools -->
+                <div class="glass rounded-3xl p-8 bg-gradient-to-br from-cyan-600/10 to-transparent border border-cyan-500/20">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-tools text-cyan-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Professionelle Tools</h3>
+                    </div>
+                    <p class="text-slate-300 mb-6">Stiftungsfinanzierte Lizenzen für KI- und Digitalisierungstools</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-check text-cyan-400"></i> Adaptive Lernplattformen
+                        </li>
+                        <li class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-check text-cyan-400"></i> KI-Diagnosesysteme
+                        </li>
+                        <li class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-check text-cyan-400"></i> Content-Erstellungstools
+                        </li>
+                        <li class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-check text-cyan-400"></i> Laufzeit: 6-12 Monate
+                        </li>
+                    </ul>
+                    <div class="glass-dark rounded-xl p-4 text-sm">
+                        <i class="fas fa-info-circle text-cyan-400 mr-2"></i>
+                        <strong>Voraussetzung:</strong> Pädagogisches Konzept mit Einsatzplanung
+                    </div>
+                </div>
+                
+                <!-- Support -->
+                <div class="glass rounded-3xl p-8 bg-gradient-to-br from-orange-600/10 to-transparent border border-orange-500/20">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-hands-helping text-orange-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">Studentische Unterstützung</h3>
+                    </div>
+                    <p class="text-slate-300 mb-6">Hilfskräfte auf Minijob-Basis für praktische Unterstützung</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-check text-orange-400"></i> Studierende der Bildungswissenschaften
+                        </li>
+                        <li class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-check text-orange-400"></i> Informatik & Medienbildung
+                        </li>
+                        <li class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-check text-orange-400"></i> Technische Einrichtung & Troubleshooting
+                        </li>
+                        <li class="flex items-center gap-2 text-sm">
+                            <i class="fas fa-check text-orange-400"></i> Möglichkeit für Abschlussarbeiten
+                        </li>
+                    </ul>
+                    <div class="glass-dark rounded-xl p-4 text-sm">
+                        <i class="fas fa-graduation-cap text-orange-400 mr-2"></i>
+                        <strong>Bonus:</strong> Engagierte Oberstufenschüler*innen mit IT-Affinität
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Focus Areas -->
+            <div class="glass rounded-2xl p-8 mb-10">
+                <h4 class="text-xl font-bold mb-6">Schwerpunkte der Erprobung</h4>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-stethoscope text-blue-400 text-2xl"></i>
+                        </div>
+                        <h5 class="font-bold text-blue-400 mb-2">Diagnostik</h5>
+                        <p class="text-sm text-slate-400">KI-gestützte Lernstandserhebungen zur frühzeitigen Erkennung von Förderbedarf</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-route text-purple-400 text-2xl"></i>
+                        </div>
+                        <h5 class="font-bold text-purple-400 mb-2">Individuelle Förderung</h5>
+                        <p class="text-sm text-slate-400">Adaptive Lernpfade, die sich automatisch an jedes Kind anpassen</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-500/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-line text-green-400 text-2xl"></i>
+                        </div>
+                        <h5 class="font-bold text-green-400 mb-2">Fortschrittsmessung</h5>
+                        <p class="text-sm text-slate-400">Kontinuierliche Dokumentation durch intelligente Analysesysteme</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Critical Questions -->
+            <div class="glass rounded-2xl p-8 bg-gradient-to-r from-amber-600/10 to-rose-600/10 border border-amber-500/20">
+                <h4 class="text-xl font-bold mb-6 flex items-center gap-3">
+                    <i class="fas fa-question-circle text-amber-400"></i>
+                    Kritische Fragen für die Pilotphase
+                </h4>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <span class="text-amber-400 text-xl">?</span>
+                        <span class="text-slate-300">Welche Tools eignen sich tatsächlich für 6-10-Jährige?</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-amber-400 text-xl">?</span>
+                        <span class="text-slate-300">Wie viel Bildschirmzeit ist pädagogisch vertretbar?</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-amber-400 text-xl">?</span>
+                        <span class="text-slate-300">Können KI-Tools Bildungsungleichheit verringern?</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-amber-400 text-xl">?</span>
+                        <span class="text-slate-300">Wie präzise sind KI-basierte Diagnosen?</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Budget Section -->
+        <section id="budget" class="section fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Budgetübersicht</h2>
+                <p class="text-slate-400 text-lg">Gesamtbudget: <span class="text-green-400 font-bold text-2xl">240.000 €</span></p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Chart -->
+                <div class="glass rounded-3xl p-8">
+                    <h4 class="font-bold mb-6">Kostenverteilung</h4>
+                    <div class="h-80">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Breakdown -->
+                <div class="space-y-4">
+                    <div class="glass rounded-xl p-5 flex items-center justify-between card-hover border-l-4 border-blue-500">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-chalkboard-teacher text-blue-400"></i>
+                            </div>
+                            <span class="font-medium">Schulungen (Dienstleister)</span>
+                        </div>
+                        <span class="text-xl font-bold">180.000 €</span>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-5 flex items-center justify-between card-hover border-l-4 border-purple-500">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-user-graduate text-purple-400"></i>
+                            </div>
+                            <span class="font-medium">Studentische Unterstützung</span>
+                        </div>
+                        <span class="text-xl font-bold">25.000 €</span>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-5 flex items-center justify-between card-hover border-l-4 border-cyan-500">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-key text-cyan-400"></i>
+                            </div>
+                            <span class="font-medium">Lizenzfinanzierung</span>
+                        </div>
+                        <span class="text-xl font-bold">15.000 €</span>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-5 flex items-center justify-between card-hover border-l-4 border-orange-500">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-building text-orange-400"></i>
+                            </div>
+                            <span class="font-medium">Projektträger (Haus des Stiftens/SFZ)</span>
+                        </div>
+                        <span class="text-xl font-bold">12.000 €</span>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-5 flex items-center justify-between card-hover border-l-4 border-green-500">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-calendar-star text-green-400"></i>
+                            </div>
+                            <span class="font-medium">Fachtag & Öffentlichkeitsarbeit</span>
+                        </div>
+                        <span class="text-xl font-bold">5.000 €</span>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-5 flex items-center justify-between card-hover border-l-4 border-yellow-500">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-yellow-500/20 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-flask text-yellow-400"></i>
+                            </div>
+                            <span class="font-medium">Pilotprojekte</span>
+                        </div>
+                        <span class="text-xl font-bold">3.000 €</span>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-5 flex items-center justify-between bg-gradient-to-r from-green-600/20 to-emerald-600/20 border border-green-500/30">
+                        <span class="font-bold text-lg">Gesamt</span>
+                        <span class="text-2xl font-bold text-green-400">240.000 €</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Note -->
+            <div class="glass rounded-2xl p-6 mt-8 bg-blue-600/10 border border-blue-500/20">
+                <div class="flex items-start gap-3">
+                    <i class="fas fa-info-circle text-blue-400 text-xl mt-1"></i>
+                    <div>
+                        <h5 class="font-bold text-blue-400 mb-1">Hinweis</h5>
+                        <p class="text-slate-300">Projektmanagement & Koordination: <strong>0 €</strong> — Projektleitung, Administrative Unterstützung und Evaluation werden durch bestehende Ressourcen abgedeckt.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer CTA -->
+    <footer class="relative overflow-hidden border-t border-white/10">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-purple-600/10 to-cyan-600/10"></div>
+        <div class="relative max-w-7xl mx-auto px-6 py-16 text-center">
+            <blockquote class="text-2xl md:text-3xl font-bold mb-6 italic">
+                "Die entscheidende Frage ist nicht, ob wir digitalisieren,<br>
+                sondern wie schnell und wie gut wir es schaffen."
+            </blockquote>
+            <p class="text-slate-400 mb-8 max-w-3xl mx-auto">
+                Osnabrück wird zum Leuchtturm der Bildungsdigitalisierung — nicht als theoretisches Konzept, 
+                sondern als gelebte Praxis mit klarem Zeitrahmen und messbaren Erfolgen.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <span class="px-5 py-2.5 glass rounded-full text-sm flex items-center gap-2">
+                    <i class="fas fa-users text-blue-400"></i> 300+ Multiplikatoren
+                </span>
+                <span class="px-5 py-2.5 glass rounded-full text-sm flex items-center gap-2">
+                    <i class="fas fa-star text-purple-400"></i> Erprobte Best-Practice
+                </span>
+                <span class="px-5 py-2.5 glass rounded-full text-sm flex items-center gap-2">
+                    <i class="fas fa-network-wired text-cyan-400"></i> Nachhaltiges Netzwerk
+                </span>
+                <span class="px-5 py-2.5 glass rounded-full text-sm flex items-center gap-2">
+                    <i class="fas fa-chart-line text-green-400"></i> Messbare Erfolge
+                </span>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-white/10 text-sm text-slate-500">
+                <p>Konzept: Digitalisierung & KI in Grundschulen Osnabrück | Stand: Dezember 2025</p>
+                <p class="mt-2">Region: ~100 Grundschulen in Stadt (~25) und Landkreis (~75) Osnabrück</p>
+            </div>
         </div>
-      </div>
-    </div>
-  );
-}
+    </footer>
+
+    <script>
+        // Section Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active from all nav pills
+            document.querySelectorAll('.nav-pill').forEach(pill => {
+                pill.classList.remove('active');
+                pill.classList.add('text-slate-400');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Activate nav pill
+            event.target.closest('.nav-pill').classList.add('active');
+            event.target.closest('.nav-pill').classList.remove('text-slate-400');
+            
+            // Scroll to top of content
+            window.scrollTo({ top: 300, behavior: 'smooth' });
+        }
+        
+        // Budget Chart
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('budgetChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Schulungen', 'Stud. Unterstützung', 'Lizenzen', 'Projektträger', 'Fachtag', 'Pilotprojekte'],
+                        datasets: [{
+                            data: [180000, 25000, 15000, 12000, 5000, 3000],
+                            backgroundColor: [
+                                '#3b82f6',
+                                '#8b5cf6',
+                                '#06b6d4',
+                                '#f97316',
+                                '#10b981',
+                                '#eab308'
+                            ],
+                            borderWidth: 0,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '60%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    color: '#94a3b8',
+                                    padding: 15,
+                                    font: {
+                                        size: 12
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.label + ': ' + context.raw.toLocaleString('de-DE') + ' €';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+        
+        // Animate counters
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = '~' + target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = '~' + Math.floor(current);
+                }
+            }, 30);
+        }
+        
+        // Initialize on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.card-hover').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
